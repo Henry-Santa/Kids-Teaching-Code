@@ -14,17 +14,17 @@ function NotFound() {
       <Container>
         <div className="not-found-content">
           <h1>404</h1>
-          <h2>Page Not Found</h2>
+          <h2>Page not found</h2>
           <p>Sorry, we couldn't find the page you're looking for.</p>
           <div className="suggested-links">
             <h3>You might want to check out:</h3>
             <ul>
-              <li><Link to="/">Home Page</Link></li>
-              <li><Link to="/about">About Us</Link></li>
+              <li><Link to="/">Home</Link></li>
+              <li><Link to="/about">About us</Link></li>
             </ul>
           </div>
-          <Link to="/" className="home-button">
-            Back to Home
+          <Link to="/" className="snap-button">
+            Back to home
           </Link>
         </div>
       </Container>

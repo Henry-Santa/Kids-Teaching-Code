@@ -1,39 +1,31 @@
 .navbar-custom {
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  padding: 0.8rem 1rem;
-  background: linear-gradient(to right, #2c3e50, #1a252f) !important;
+  min-height: 64px;
+  padding: 8px 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
 }
 
-.brand-logo {
-  font-weight: 700;
-  font-size: 1.3rem;
+.navbar-custom .brand-logo {
   display: flex;
   align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
 }
 
-.logo-image {
-  margin-right: 8px;
-}
+.logo-image { display: block; }
 
-.nav-link-custom {
+.navbar-custom .nav-link-custom {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--ink-3);
   font-weight: 500;
-  margin: 0 5px;
-  padding: 8px 15px !important;
-  border-radius: 4px;
-  transition: all 0.3s ease;
+  transition: color 150ms var(--ease), background-color 150ms var(--ease);
 }
 
-.nav-link-custom:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  transform: translateY(-2px);
-}
-
-@media (max-width: 768px) {
-  .navbar-custom {
-    padding: 0.5rem 1rem;
-  }
-  
-  .brand-logo {
-    font-size: 1.1rem;
-  }
-}
+.navbar-custom .nav-link-custom:hover { color: var(--ink); background: var(--sunken); }
+.navbar-custom .nav-link-custom.active { color: var(--ink); background: var(--sunken); }

@@ -1,66 +1,26 @@
-.faq-section {
-  padding: 4rem 0;
-  background-color: #f8f9fa;
-  margin-top: 3rem;
-  text-align: center;
+.faq-section { scroll-margin-top: 64px; }
+
+.faq-section .accordion-item {
+  background: transparent;
+  border-color: var(--line);
 }
 
-.faq-container {
-  max-width: 800px;
-  margin: 0 auto;
-}
+.faq-section .accordion-item:first-child .accordion-button { padding-top: 0; }
 
-/* The accordion items themselves should remain left-aligned for readability */
-.accordion-button, .faq-answer {
+.faq-section .accordion-button {
+  padding: 16px 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 500;
   text-align: left;
 }
 
-.faq-item {
-  margin-bottom: 1rem;
-  border: none;
-  background-color: transparent;
-}
+.faq-section .accordion-button:focus-visible { outline: 2px solid var(--ink); }
 
-.accordion-button {
-  background-color: white !important;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-  border-radius: 8px !important;
-  padding: 1.2rem;
-  font-weight: 600;
-  color: var(--dark-color) !important;
-}
-
-.accordion-button:not(.collapsed) {
-  color: var(--primary-color) !important;
-}
-
-.accordion-button:focus {
-  box-shadow: 0 0 0 0.25rem rgba(52, 152, 219, 0.25) !important;
-}
-
-.accordion-button::after {
-  background-size: 1.2rem;
-  transition: all 0.3s ease;
-}
-
-.faq-answer {
-  padding: 1.5rem;
-  background-color: white;
-  border-radius: 0 0 8px 8px;
-  line-height: 1.8;
-  color: #555;
-}
-
-@media (max-width: 768px) {
-  .faq-section {
-    padding: 3rem 0;
-  }
-  
-  .accordion-button {
-    padding: 1rem;
-  }
-  
-  .faq-answer {
-    padding: 1.2rem;
-  }
+.faq-section .accordion-body {
+  padding: 0 0 16px;
+  color: var(--ink-2);
+  line-height: 1.6;
 }

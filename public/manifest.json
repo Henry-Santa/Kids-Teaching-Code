@@ -1,11 +1,11 @@
 {
   "short_name": "Kids Teaching Code",
   "name": "Kids Teaching Code | Student-led Coding Education",
-  "description": "A student-led initiative bringing computer science education to young learners at the Boys and Girls Club of Greenwich",
+  "description": "A student-led initiative that taught coding to kids at the Boys and Girls Club of Greenwich until May 2026",
   "icons": [
     {
       "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
+      "sizes": "32x32",
       "type": "image/x-icon",
       "purpose": "any"
     },
@@ -24,7 +24,7 @@
   ],
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#3498db",
+  "theme_color": "#faf7f0",
   "background_color": "#ffffff",
   "orientation": "portrait-primary",
   "categories": ["education", "kids", "coding", "programming"],
@@ -37,10 +37,10 @@
   ],
   "screenshots": [
     {
-      "src": "/images/1.png",
-      "type": "image/png",
-      "sizes": "1000x500",
-      "platform": "wide",
+      "src": "/images/1.jpg",
+      "type": "image/jpeg",
+      "sizes": "1200x1600",
+      "platform": "narrow",
       "label": "Students learning to code"
     }
   ]

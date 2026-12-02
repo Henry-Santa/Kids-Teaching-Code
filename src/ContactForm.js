@@ -39,11 +39,11 @@ function ContactForm() {
   return (
     <div className="contact-form-container stagger-item">
       <h2 className="form-title">Get in Touch</h2>
-      <p className="form-subtitle">Have questions or want to join our program? Send us a message!</p>
+      <p className="form-subtitle">Have questions or want to take over the program? Send us a message</p>
       
       {submitted && (
         <Alert variant="success" onClose={() => setSubmitted(false)} dismissible>
-          Thank you for your message! We'll get back to you soon.
+          Thank you for your message. We'll get back to you soon.
         </Alert>
       )}
       

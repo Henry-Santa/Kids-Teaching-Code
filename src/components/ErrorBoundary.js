@@ -33,13 +33,13 @@ export default class ErrorBoundary extends React.Component {
       return (
         <div className="error-boundary">
           <div className="error-content">
-            <h2>Oops! Something went wrong</h2>
+            <h2>Something went wrong</h2>
             <p>We apologize for the inconvenience. Please try refreshing the page.</p>
             <button 
               onClick={() => window.location.reload()}
-              className="refresh-button"
+              className="snap-button"
             >
-              Refresh Page
+              Refresh page
             </button>
             {process.env.NODE_ENV === 'development' && (
               <details className="error-details">

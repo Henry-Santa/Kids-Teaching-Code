@@ -1,43 +1,42 @@
 import React from 'react';
-import { Accordion, Container } from 'react-bootstrap';
+import { Accordion } from 'react-bootstrap';
 import './FAQ.css';
 
 function FAQ() {
   const faqs = [
     {
       id: 1,
-      question: "What age groups do you teach?",
-      answer: "Our program is designed for students between the ages of 8-11. We tailor our teaching methods and content to be age-appropriate while still challenging and engaging."
+      question: "What age groups did you teach?",
+      answer: "Our program was designed for students between the ages of 8-11. We tailored our teaching methods and content to be age-appropriate while still challenging and engaging."
     },
     {
       id: 2,
-      question: "Do students need prior coding experience?",
-      answer: "No prior experience is necessary! Our curriculum is designed to accommodate complete beginners while also providing challenges for those with some coding background."
+      question: "Did students need prior coding experience?",
+      answer: "No prior experience was necessary. Our curriculum was designed to accommodate complete beginners while also providing challenges for those with some coding background."
     },
     {
       id: 3,
-      question: "What programming languages do you teach?",
-      answer: "We teach block-based coding using platforms like Scratch to teach fundamental programming concepts in an engaging and visual way."
+      question: "What programming languages did you teach?",
+      answer: "We taught block-based coding using platforms like Scratch to teach fundamental programming concepts in an engaging and visual way."
     },
     {
       id: 4,
-      question: "How can my child join the program?",
-      answer: "Students who are members of the Boys and Girls Club can join our weekly sessions, which take place every Monday after school."
+      question: "Is the program still running?",
+      answer: "The two of us stopped in May 2026. If anyone would like to take over, with all our contacts, email either of us at henry.r.santangelo@gmail.com or zachrybostock@gmail.com."
     },
     {
       id: 5,
-      question: "Do you provide computers or should students bring their own?",
-      answer: "We use the Chromebooks provided by Greenwich Schools. Students can bring their own laptops if they prefer, but it's not required."
+      question: "Did you provide computers or did students bring their own?",
+      answer: "We used the Chromebooks provided by Greenwich Schools. Students could bring their own laptops if they preferred, but it wasn't required."
     }
   ];
 
   return (
-    <section className="faq-section stagger-item">
-      <Container>
-        <h2 className="section-title">Frequently Asked Questions</h2>
+    <section className="section split faq-section" id="faq">
+        <h2 className="section-title">Questions</h2>
         <div className="faq-container">
           <div itemScope itemType="https://schema.org/FAQPage">
-            <Accordion defaultActiveKey="0" flush>
+            <Accordion defaultActiveKey="3" flush>
               {faqs.map((faq, index) => (
                 <Accordion.Item 
                   eventKey={index.toString()} 
@@ -63,7 +62,6 @@ function FAQ() {
             </Accordion>
           </div>
         </div>
-      </Container>
     </section>
   );
 }

@@ -1,6 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
-import { Container, Row, Col, Card, Button } from 'react-bootstrap';
+import { BrowserRouter as Router, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { Helmet } from 'react-helmet';
 import './App.css';
@@ -13,18 +12,36 @@ import Breadcrumbs from './components/Breadcrumbs';
 import ErrorBoundary from './components/ErrorBoundary';
 import NotFound from './components/NotFound';
 
+const offers = [
+  {
+    icon: 'fa-laptop-code',
+    title: 'Coding fundamentals',
+    text: 'Students learned the basics of programming through interactive exercises and games designed for beginners'
+  },
+  {
+    icon: 'fa-puzzle-piece',
+    title: 'Problem solving',
+    text: 'Students developed critical thinking skills by solving age-appropriate coding challenges and puzzles'
+  },
+  {
+    icon: 'fa-project-diagram',
+    title: 'Creative projects',
+    text: 'Students built confidence through hands-on projects that brought coding concepts to life'
+  }
+];
+
 function SEOWrapper({ children }) {
   const location = useLocation();
   const getMetaTags = () => {
     const baseTitle = "Kids Teaching Code";
-    const baseDesc = "Student-led initiative bringing computer science education to young learners at the Boys and Girls Club of Greenwich";
+    const baseDesc = "Student-led initiative that taught coding to kids at the Boys and Girls Club of Greenwich until May 2026. Open for someone to take over";
     const baseUrl = "https://kidsteachingcode.org";
     
     switch(location.pathname) {
       case '/about':
         return {
           title: `About Us | ${baseTitle}`,
-          description: "Meet our passionate team of student mentors teaching coding to kids at the Boys and Girls Club of Greenwich.",
+          description: "Meet the student mentors who taught coding to kids at the Boys and Girls Club of Greenwich until May 2026.",
           canonical: `${baseUrl}/about`,
           image: `${baseUrl}/images/social/about.png`,
           imageAlt: "Meet the student mentors at Kids Teaching Code"
@@ -35,7 +52,7 @@ function SEOWrapper({ children }) {
           description: baseDesc,
           canonical: baseUrl,
           image: `${baseUrl}/images/social/home.png`,
-          imageAlt: "Kids Teaching Code - Student mentors teaching coding to young learners"
+          imageAlt: "Kids Teaching Code - Student mentors who taught coding to young learners"
         };
     }
   };
@@ -96,78 +113,57 @@ function App() {
                 <Routes>
                   <Route path="/about" element={<Features />} />
                   <Route path="/" element={
-                    <>
-                      <header className="App-header fade-in">
-                        <h1>Kids Teaching Code</h1>
-                        <p className="header-subtitle">Empowering the next generation of innovators</p>
-                      </header>
-                      
-                      <main>
-                        <div className="carousel-container fade-in">
+                    <main className="page">
+                      <header className="hero">
+                        <div className="rise">
+                          <h1>Our Monday coding classes ended in May 2026</h1>
+                          <p className="hero-sub">
+                            The two of us stopped running Kids Teaching Code. If you would like to take it over, with all our contacts, email either of us
+                          </p>
+                          <div className="hero-actions">
+                            <a href="mailto:henry.r.santangelo@gmail.com,zachrybostock@gmail.com?subject=Taking%20over%20Kids%20Teaching%20Code" className="snap-button">Take over the program</a>
+                            <Link to="/about" className="text-link">Meet the team</Link>
+                          </div>
+                        </div>
+                        <div className="hero-visual rise rise-later">
+                          <ol className="blocks" aria-label="Handing over the program, written as code blocks">
+                            <li className="block block-event">when you email us</li>
+                            <li className="block">get our contacts</li>
+                            <li className="block block-solve">take over</li>
+                            <li className="block block-build">teach kids to code</li>
+                          </ol>
                           <ImageCarousel />
                         </div>
-                        
-                        <div className="App-main">
-                          <section className="intro-section slide-up">
-                            <h2 className="section-title">Our Mission</h2>
-                            <p>
-                              Kids Teaching Code is a student-led initiative focused on making computer science and mathematics accessible to young learners. 
-                              We believe that early exposure to coding concepts builds critical thinking skills and prepares children for future opportunities in technology.
-                              Join us every Monday after school at the Boys and Girls Club campuses for interactive, fun-filled learning sessions.
-                            </p>
-                          </section>
-                          
-                          <section className="features-section">
-                            <Container>
-                              <h2 className="section-title">What We Offer</h2>
-                              <Row className="g-4">
-                                <Col md={4}>
-                                  <Card className="feature-card stagger-item">
-                                    <Card.Body>
-                                      <div className="feature-icon">
-                                        <i className="fas fa-laptop-code"></i>
-                                      </div>
-                                      <Card.Title>Coding Fundamentals</Card.Title>
-                                      <Card.Text>
-                                        Learn the basics of programming through interactive exercises and games designed for beginners.
-                                      </Card.Text>
-                                    </Card.Body>
-                                  </Card>
-                                </Col>
-                                <Col md={4}>
-                                  <Card className="feature-card stagger-item">
-                                    <Card.Body>
-                                      <div className="feature-icon">
-                                        <i className="fas fa-puzzle-piece"></i>
-                                      </div>
-                                      <Card.Title>Problem Solving</Card.Title>
-                                      <Card.Text>
-                                        Develop critical thinking skills by solving age-appropriate coding challenges and puzzles.
-                                      </Card.Text>
-                                    </Card.Body>
-                                  </Card>
-                                </Col>
-                                <Col md={4}>
-                                  <Card className="feature-card stagger-item">
-                                    <Card.Body>
-                                      <div className="feature-icon">
-                                        <i className="fas fa-project-diagram"></i>
-                                      </div>
-                                      <Card.Title>Creative Projects</Card.Title>
-                                      <Card.Text>
-                                        Build confidence through hands-on projects that bring coding concepts to life in meaningful ways.
-                                      </Card.Text>
-                                    </Card.Body>
-                                  </Card>
-                                </Col>
-                              </Row>
-                            </Container>
-                          </section>
-                          
-                          <Testimonials />
+                      </header>
+
+                      <section className="section split">
+                        <h2 className="section-title">Our mission</h2>
+                        <div className="prose">
+                          <p>
+                            Kids Teaching Code was a student-led initiative focused on making computer science and mathematics accessible to young learners.
+                            We believe that early exposure to coding concepts builds critical thinking skills and prepares children for future opportunities in technology.
+                            We held hands-on sessions every Monday after school at the Boys and Girls Club campuses until May 2026.
+                          </p>
                         </div>
-                      </main>
-                    </>
+                      </section>
+
+                      <section className="section split">
+                        <h2 className="section-title">What we offered</h2>
+                        <ul className="offer-list">
+                          {offers.map((offer) => (
+                            <li className="offer" key={offer.title}>
+                              <span className="offer-icon"><i className={`fas ${offer.icon}`} aria-hidden="true"></i></span>
+                              <div>
+                                <h3>{offer.title}</h3>
+                                <p>{offer.text}</p>
+                              </div>
+                            </li>
+                          ))}
+                        </ul>
+                      </section>
+
+                      <Testimonials />
+                    </main>
                   } />
                   <Route path="*" element={<NotFound />} />
                 </Routes>

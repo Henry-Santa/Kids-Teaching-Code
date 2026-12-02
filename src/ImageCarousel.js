@@ -1,62 +1,52 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Carousel } from 'react-bootstrap';
 import './ImageCarousel.css';
 
+const carouselItems = [
+  {
+    src: '/images/1.jpg',
+    position: '50% 0%',
+    alt: 'Students actively engaged in coding lessons at Kids Teaching Code, learning computer science fundamentals through hands-on exercises',
+    title: 'Hands on the keyboard',
+    description: 'Our students learning computer science fundamentals'
+  },
+  {
+    src: '/images/2.jpg',
+    position: '50% 35%',
+    alt: 'One-on-one mentoring session at Boys and Girls Club, where student mentors provide personalized coding guidance',
+    title: 'One-on-one help',
+    description: 'Our mentors gave individual attention when students got stuck'
+  },
+  {
+    src: '/images/3.jpg',
+    position: '50% 50%',
+    alt: 'Interactive classroom instruction at Kids Teaching Code, demonstrating coding concepts using modern tools and platforms',
+    title: 'Follow along on the big screen',
+    description: 'We used modern tools and platforms to make coding accessible'
+  }
+];
+
 function ImageCarousel() {
-  const [imagesLoaded, setImagesLoaded] = useState({});
-
-  const handleImageLoad = (index) => {
-    setImagesLoaded(prev => ({ ...prev, [index]: true }));
-  };
-
-  const carouselItems = [
-    {
-      src: '/images/1.png',
-      alt: 'Students actively engaged in coding lessons at Kids Teaching Code, learning computer science fundamentals through hands-on exercises',
-      title: 'Inspiring Young Minds',
-      description: 'Our students engaged in learning computer science fundamentals'
-    },
-    {
-      src: '/images/2.png',
-      alt: 'One-on-one mentoring session at Boys and Girls Club, where student mentors provide personalized coding guidance',
-      title: 'Personalized Guidance',
-      description: 'Our mentors provide individual attention to help students overcome challenges'
-    },
-    {
-      src: '/images/3.png',
-      alt: 'Interactive classroom instruction at Kids Teaching Code, demonstrating coding concepts using modern tools and platforms',
-      title: 'Interactive Learning',
-      description: 'Using modern tools and platforms to make coding accessible and fun'
-    }
-  ];
-
   return (
-    <div className="carousel-container">
-      <Carousel fade interval={5000} className="carousel">
-        {carouselItems.map((item, index) => (
-          <Carousel.Item key={index}>
-            {!imagesLoaded[index] && (
-              <div className="carousel-skeleton">
-                <div className="skeleton-loader" />
-              </div>
-            )}
-            <img
-              className={`carousel-image ${imagesLoaded[index] ? 'loaded' : ''}`}
-              src={item.src}
-              alt={item.alt}
-              loading={index === 0 ? 'eager' : 'lazy'}
-              width="1000"
-              height="500"
-              onLoad={() => handleImageLoad(index)}
-            />
-            <Carousel.Caption>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </Carousel.Caption>
-          </Carousel.Item>
-        ))}
-      </Carousel>
-    </div>
+    <Carousel fade interval={6000} className="photos">
+      {carouselItems.map((item, index) => (
+        <Carousel.Item key={item.src}>
+          <img
+            className="photo"
+            src={item.src}
+            alt={item.alt}
+            style={{ objectPosition: item.position }}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            width="1200"
+            height="1600"
+          />
+          <Carousel.Caption>
+            <h2>{item.title}</h2>
+            <p>{item.description}</p>
+          </Carousel.Caption>
+        </Carousel.Item>
+      ))}
+    </Carousel>
   );
 }
 

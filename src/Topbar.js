@@ -9,16 +9,16 @@ function Topbar() {
   }, []); 
   
   return (
-    <Navbar bg="dark" variant="dark" expand="lg" className="navbar-custom" sticky="top">
-      <Container>
+    <Navbar expand="md" className="navbar-custom" sticky="top" collapseOnSelect>
+      <Container className="page">
         <LinkContainer to="/">
           <Navbar.Brand className="brand-logo" aria-label="Kids Teaching Code Home">
             <img 
-              src="/logo512.png" 
+              src="/logo.svg" 
               alt="Kids Teaching Code Logo" 
               className="d-inline-block align-top logo-image"
-              width="30"
-              height="30"
+              width="32"
+              height="32"
             />
             {' '}Kids Teaching Code
           </Navbar.Brand>
@@ -27,10 +27,10 @@ function Topbar() {
         <Navbar.Collapse id="main-navbar-nav">
           <Nav className="ms-auto" role="navigation" aria-label="Main navigation">
             <LinkContainer to="/">
-              <Nav.Link className="nav-link-custom" aria-current="page">Home</Nav.Link>
+              <Nav.Link className="nav-link-custom">Home</Nav.Link>
             </LinkContainer>
             <LinkContainer to="/about">
-              <Nav.Link className="nav-link-custom">About Us</Nav.Link>
+              <Nav.Link className="nav-link-custom">About us</Nav.Link>
             </LinkContainer>
             <Nav.Link 
               href="https://github.com/Henry-Santa/Kids-Teaching-Code" 
